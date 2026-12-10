@@ -2,14 +2,14 @@ import { useContext } from "react";
 import { AuthContext } from "../context/AuthContext";
 
 function UserInfo() {
-    const { state, dispatch } = useContext(AuthContext);
+    const { state, logout } = useContext(AuthContext);
 
     return (
-        <>
-            <h3>Tervetuloa, {state.username}!</h3>
-            <button onClick={() => dispatch({type: 'LOGOUT'})}>Logout</button>
-        </>
-    )
+      <>
+        <h3>Tervetuloa, {state.user.username}!</h3>
+        <button onClick={logout}>Logout</button>
+      </>
+    );
 }
 
 export default UserInfo

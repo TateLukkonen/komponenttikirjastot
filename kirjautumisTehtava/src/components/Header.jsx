@@ -5,11 +5,11 @@ function Header() {
     const { state } = useContext(AuthContext);
     if (state.isLoggedin) {
         return (
-            <>
-                <h1>Kirjautumistehtävä</h1>
-                <h3>Kirjautunut käyttäjä: {state.username}</h3>
-            </>
-        )
+          <>
+            <h1>Kirjautumistehtävä</h1>
+            <h3>Kirjautunut käyttäjä: {state.user.username}</h3>
+          </>
+        );
     }
 
     return (
