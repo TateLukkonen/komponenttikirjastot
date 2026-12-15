@@ -11,7 +11,6 @@ describe("addShoppingItem", () => {
       { id: "2", text: "Milk" },
     ]);
   });
-    
   it("adds an item to an empty shopping list", () => {
     expect(addShoppingItem([], { id: "1", text: "Bread" })).toEqual([
       { id: "1", text: "Bread" },
