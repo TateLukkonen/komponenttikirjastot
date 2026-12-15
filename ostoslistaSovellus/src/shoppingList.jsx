@@ -3,6 +3,7 @@ import { useState } from "react";
 import Form from "./Form";
 import ItemList from "./ItemList";
 import ShoppingListContext from "./shoppingListContext";
+import { addShoppingItem, removeShoppingItem } from "./shoppingListUtils";
 
 function ShoppingList() {
   const [items, setItems] = useState([]);
@@ -13,11 +14,11 @@ function ShoppingList() {
       text: newItemText,
     };
 
-    setItems([...items, newItem]);
+    setItems((prevItems) => addShoppingItem(prevItems, newItem));
   }
 
   function removeItem(id) {
-    setItems(items.filter((item) => item.id !== id));
+    setItems((prevItems) => removeShoppingItem(prevItems, id));
   }
 
   return (
